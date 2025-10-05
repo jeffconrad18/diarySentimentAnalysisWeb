@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Test - Sentiment Analysis</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #0f172a;
+            color: #f1f5f9;
+            padding: 1rem;
+            margin: 0;
+        }
+        .test-card {
+            background: #1e293b;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 1px solid #475569;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+        h2 { font-size: 1.2rem; color: #6366f1; }
+        .improvement {
+            background: #10b98133;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        .old {
+            background: #ef444433;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        code {
+            background: #334155;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎉 Improvements Summary</h1>
+
+    <div class="test-card">
+        <h2>📊 Chart Library: Chart.js → Plotly.js</h2>
+        <div class="old">
+            <strong>Before (Chart.js):</strong>
+            <ul>
+                <li>Limited mobile touch support</li>
+                <li>Manual zoom configuration needed</li>
+                <li>Canvas-based rendering</li>
+                <li>Complex pinch-zoom implementation</li>
+            </ul>
+        </div>
+        <div class="improvement">
+            <strong>After (Plotly.js):</strong>
+            <ul>
+                <li>✅ Native mobile touch gestures</li>
+                <li>✅ Built-in pinch-to-zoom</li>
+                <li>✅ Smooth pan and zoom</li>
+                <li>✅ Double-tap to reset</li>
+                <li>✅ Better responsive handling</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-card">
+        <h2>🧮 Sentiment Analysis: Exact Python Match</h2>
+        <div class="old">
+            <strong>Before:</strong>
+            <ul>
+                <li>Simple positive/negative classifier</li>
+                <li>Binary sentiment labels</li>
+                <li>Different methodology than Python</li>
+            </ul>
+        </div>
+        <div class="improvement">
+            <strong>After:</strong>
+            <ul>
+                <li>✅ Embedding-based anchor similarity</li>
+                <li>✅ Matrix multiplication: <code>doc @ anchors.T</code></li>
+                <li>✅ Mean similarities: <code>pos_mean - neg_mean</code></li>
+                <li>✅ Min-max normalization: <code>(x - min)/(max - min) * 2 - 1</code></li>
+                <li>✅ Identical to Python implementation</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-card">
+        <h2>📱 Mobile Optimization</h2>
+        <div class="improvement">
+            <strong>Specific Mobile Enhancements:</strong>
+            <ul>
+                <li>✅ Smaller fonts and markers on mobile</li>
+                <li>✅ Reduced margins for more space</li>
+                <li>✅ Touch-optimized tap targets</li>
+                <li>✅ Pan mode default on mobile</li>
+                <li>✅ Hidden legend to save space</li>
+                <li>✅ Fewer axis labels (6 vs 15)</li>
+                <li>✅ Responsive resize handling</li>
+                <li>✅ <code>touch-action: none</code> for smooth gestures</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-card">
+        <h2>🔍 Mathematical Equivalence</h2>
+        <p><strong>Python Code:</strong></p>
+        <pre style="background: #334155; padding: 1rem; border-radius: 0.5rem; overflow-x: auto;">
+pos_sim = doc_emb @ pos_emb.T
+neg_sim = doc_emb @ neg_emb.T
+pos_mean = pos_sim.mean(axis=1)
+neg_mean = neg_sim.mean(axis=1)
+sent_raw = pos_mean - neg_mean
+sent_norm = (sent_raw - min_s) / (max_s - min_s) * 2 - 1</pre>
+
+        <p><strong>JavaScript Code:</strong></p>
+        <pre style="background: #334155; padding: 1rem; border-radius: 0.5rem; overflow-x: auto;">
+posSim = matrixMultiply(docEmb, posEmb)
+negSim = matrixMultiply(docEmb, negEmb)
+posMean = mean(posSim)
+negMean = mean(negSim)
+sentRaw = posMean - negMean
+sentNorm = (sentRaw - minS) / (maxS - minS) * 2 - 1</pre>
+    </div>
+
+    <div class="test-card">
+        <h2>⚙️ Technical Details</h2>
+        <ul>
+            <li><strong>Model:</strong> <code>paraphrase-multilingual-MiniLM-L12-v2</code> (EmbeddingGemma alternative)</li>
+            <li><strong>Normalization:</strong> L2 normalization on all embeddings</li>
+            <li><strong>Similarity:</strong> Cosine similarity via dot product</li>
+            <li><strong>Anchors:</strong> 4 positive + 4 negative (multilingual)</li>
+            <li><strong>Output range:</strong> [-1, 1] after min-max scaling</li>
+        </ul>
+    </div>
+
+    <div class="test-card" style="background: #10b98133; border-color: #10b981;">
+        <h2>✨ Ready to Test!</h2>
+        <p>
+            <strong>Desktop:</strong> <code>python -m http.server 8000</code><br>
+            Then open: <code>http://localhost:8000</code>
+        </p>
+        <p>
+            <strong>Mobile:</strong> Connect to your computer's IP<br>
+            Example: <code>http://192.168.1.X:8000</code>
+        </p>
+        <p style="margin-top: 1rem;">
+            📱 <strong>Test the mobile gestures:</strong><br>
+            - Pinch to zoom in/out<br>
+            - Drag to pan left/right<br>
+            - Double-tap to reset view<br>
+            - All interactions are smooth and native!
+        </p>
+    </div>
+</body>
+</html>
