@@ -6,29 +6,43 @@ A privacy-first web application for analyzing sentiment in diary entries. All pr
 
 - 📁 **Simple Upload**: Drag and drop or select your diary JSON file
 - 🔒 **Privacy First**: All analysis happens in your browser - your data never leaves your device
-- 🚀 **WebGPU Powered**: Fast, client-side AI sentiment analysis using embedding models
-- 📊 **Interactive Visualization**: Pinch-to-zoom, pan, and explore your sentiment timeline (Plotly.js)
-- 📱 **Mobile Optimized**: Designed for mobile-first usage with smooth touch gestures
+- 🚀 **WebGPU Powered**: Fast, client-side AI sentiment analysis
+- 📊 **Interactive Visualization**: Zoom and pan through your sentiment timeline
+- 📱 **Responsive Design**: Works on desktop and mobile devices
 - ⚡ **GitHub Pages Ready**: Static site, no server required
-- 🎯 **Python-Compatible**: Uses the same mathematical approach as the Python notebook
+- 🎯 **Accurate Analysis**: Uses the same anchor-based embedding methodology as the Python version
 
-## How It Works
+## Sentiment Analysis Methodology
 
-The web app replicates your Python sentiment analysis approach:
+This web app uses **exactly the same logic** as the Python version:
 
-1. **Embedding Generation**: Uses multilingual sentence transformers (similar to EmbeddingGemma)
-2. **Anchor-Based Similarity**: Computes cosine similarity to positive and negative anchor texts
-3. **Sentiment Score**: `sentiment = mean(positive_similarities) - mean(negative_similarities)`
-4. **Normalization**: Min-max scaling to [-1, 1] range: `(score - min) / (max - min) * 2 - 1`
-5. **Daily Aggregation**: Groups entries by day and averages sentiment scores
+1. **Anchor Texts**: Two sentiment anchors are defined:
+   - Positive: "Positive Stimmung, Freude, Glück, Optimismus, Erfolg"
+   - Negative: "Negative Stimmung, Trauer, Wut, Angst, Stress, Sorgen"
 
-This matches your Python code exactly:
-```python
-pos_mean = pos_sim.mean(axis=1)
-neg_mean = neg_sim.mean(axis=1)
-sent_raw = pos_mean - neg_mean
-sent_norm = (sent_raw - min_s) / (max_s - min_s) * 2 - 1
-```
+2. **Embedding Creation**: 
+   - Anchor texts are converted to normalized embeddings
+   - Each diary entry is converted to a normalized embedding
+   - Uses multilingual sentence transformer (paraphrase-multilingual-MiniLM-L12-v2)
+
+3. **Similarity Calculation**:
+   - Cosine similarity is calculated between each diary entry and both anchors
+   - `similarity_positive` = similarity to positive anchor
+   - `similarity_negative` = similarity to negative anchor
+
+4. **Sentiment Score**:
+   ```
+   sentiment_score = similarity_positive - similarity_negative
+   ```
+   - Positive score → positive sentiment
+   - Negative score → negative sentiment
+   - Score around 0 → neutral sentiment
+
+5. **Daily Aggregation**:
+   - Multiple entries per day are averaged
+   - Results displayed in an interactive time-series graph
+
+**Note**: While the Python version uses `google/embeddinggemma-300m`, the web version uses `paraphrase-multilingual-MiniLM-L12-v2` as EmbeddingGemma is not available in browsers. However, the **exact same calculation methodology** ensures comparable results.
 
 ## How to Use
 
@@ -54,8 +68,7 @@ Your diary file should be a JSON array with entries like:
 ## Technologies Used
 
 - **Transformers.js**: Client-side AI using ONNX models
-- **Plotly.js**: Interactive, mobile-optimized data visualization
-- **Multilingual Sentence Transformers**: Paraphrase-multilingual-MiniLM-L12-v2 (browser-compatible alternative to EmbeddingGemma)
+- **Chart.js**: Interactive data visualization
 - **WebGPU/WASM**: Accelerated inference
 - **Vanilla JavaScript**: No heavy frameworks
 
